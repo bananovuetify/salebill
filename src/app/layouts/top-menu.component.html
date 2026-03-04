@@ -1,0 +1,96 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm mb-0">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Billing System</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item dropdown" [class.show]="isBillingMenuOpen">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            [attr.aria-expanded]="isBillingMenuOpen"
+            (click)="toggleBillingMenu($event)"
+          >
+            Billing
+          </a>
+          <ul class="dropdown-menu" [class.show]="isBillingMenuOpen" (click)="$event.stopPropagation()">
+            <li>
+              <a
+                class="dropdown-item"
+                [class.active]="activeSection === 'newsalebill'"
+                href="#"
+                (click)="showNewSaleBill($event)"
+              >
+                New Sale Bill
+              </a>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                [class.active]="activeSection === 'ewoodbill'"
+                href="#"
+                (click)="showEwoodBill($event)"
+              >
+                EWood Bill
+              </a>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                [class.active]="activeSection === 'products'"
+                href="#"
+                (click)="showProducts($event)"
+              >
+                Products
+              </a>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                [class.active]="activeSection === 'productgroups'"
+                href="#"
+                (click)="showProductGroups($event)"
+              >
+                Product Groups
+              </a>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                [class.active]="activeSection === 'purchase'"
+                href="#"
+                (click)="showPurchase($event)"
+              >
+                Purchase
+              </a>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                [class.active]="activeSection === 'dayendjob'"
+                href="#"
+                (click)="showDayEndJob($event)"
+              >
+                Day End Job
+              </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Settings</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="d-flex align-items-center gap-2 ms-lg-auto mt-2 mt-lg-0">
+        <span class="badge text-bg-light border">
+          {{ currentUsername }} <span *ngIf="currentRole">({{ currentRole }})</span>
+        </span>
+        <button type="button" class="btn btn-outline-danger btn-sm" (click)="onLogout($event)">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>

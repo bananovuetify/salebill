@@ -1,0 +1,39 @@
+login   :demo@gmail.com
+password:demo@gmail.com
+
+
+.\pocketbase\pocketbase.exe migrate up --migrationsDir .\pocketbase\pb_migrations
+Result: Applied 1772131909_seed_products_fake_data.js
+
+
+create view collection
+SELECT
+    -- PocketBase requires a unique "id" column.
+    -- Since we are grouping data, we generate a unique row number.
+    ROW_NUMBER() OVER () as id,
+
+    -- Your selected fields (Aggregates)
+    SUM(salesdetail.thick) as thick,
+    SUM(salesdetail.length) as length,
+    SUM(salesdetail.width) as width,
+    SUM(salesdetail.qty) as qty,
+    SUM(salesdetail.cft) as cft,
+    SUM(salesdetail.amount) as amount,
+
+    -- Your selected fields (Grouped/Non-aggregated)
+    salesummary.billno,
+    salesummary.billdate,
+    salesummary.customer,
+    salesdetail.rate
+FROM
+    salesdetail
+JOIN
+    salesummary ON salesdetail.bill_id = salesummary.id
+GROUP BY
+    salesummary.billno,
+    salesdetail.length,
+    salesdetail.width,
+    salesdetail.thick,
+    salesdetail.rate
+
+.\pocketbase\pocketbase.exe migrate up --migrationsDir .\pocketbase\pb_migrations
